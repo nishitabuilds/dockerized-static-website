@@ -1,120 +1,147 @@
 # Dockerized Static Website
 
-A simple static website containerized using Docker and served through Nginx.
+**A Beginner-Level DevOps Project**
 
-## Project Overview
+A simple static website built using HTML, containerized with Docker, and served through Nginx. The project also includes an automated Docker image build and publishing workflow using GitHub Actions.
 
-This project demonstrates how to package and deploy a static HTML website inside a Docker container using the Nginx web server.
+---
 
-The application runs inside an isolated Docker container and is accessible through port `8080` on the host machine.
+**About the Project**
 
-## Tech Stack
+This is my first hands-on project in the DevOps domain.
 
-- HTML5
-- Docker
-- Nginx (Alpine Linux)
-- Git & GitHub
+When I started learning DevOps, I wanted to understand how different tools work together in a practical environment. Instead of directly working on a complex application, I started with a simple static website and focused on learning the basics of Docker, Git, GitHub, and CI/CD.
 
-## Project Structure
+I containerized the website using Docker, configured Nginx to serve the application, and created a GitHub Actions workflow to automatically build and publish the Docker image to Docker Hub.
+
+Through this project, I got my first practical experience with the basic application delivery workflow used in DevOps.
+
+---
+
+**Why I Created This Project**
+
+As a beginner, my main goal was to understand the practical use of DevOps tools rather than only learning their definitions.
+
+I created this project to:
+
+- Understand Docker and containerization.
+- Learn how to write and use a Dockerfile.
+- Build and run Docker images and containers.
+- Understand how Nginx serves a static website.
+- Practice Git and GitHub for version control.
+- Learn how GitHub Actions works.
+- Create a basic CI/CD pipeline.
+- Automate Docker image publishing to Docker Hub.
+
+---
+
+**Tools and Technologies Used**
+
+| Tool | Purpose |
+|---|---|
+| HTML5 | Created the static website. |
+| Docker | Containerized the application. |
+| Dockerfile | Defined instructions to build the Docker image. |
+| Nginx | Served the website inside the container. |
+| Alpine Linux | Used as the lightweight Nginx base image. |
+| Git | Managed source code and version control. |
+| GitHub | Hosted the project repository. |
+| GitHub Actions | Automated Docker image building and publishing. |
+| Docker Hub | Stored the published Docker image. |
+| Docker Buildx | Used in the automated image build process. |
+
+---
+
+**How the Project Works**
+
+The website runs inside a Docker container using Nginx.
+
+When a user accesses `http://localhost:8080`, Docker forwards the request to port 80 inside the Nginx container, where the static website is served.
+
+I also configured GitHub Actions so that whenever I push code to the `main` branch, the workflow automatically builds the Docker image and pushes it to Docker Hub.
+
+**CI/CD Process:**
+
+1. Code is pushed to the GitHub repository.
+2. GitHub Actions automatically triggers the workflow.
+3. The repository code is checked out.
+4. GitHub Actions logs in to Docker Hub using repository secrets.
+5. The Docker image is built.
+6. The image is pushed to Docker Hub.
+7. The image is published with `latest` and Git commit SHA tags.
+
+---
+
+**Project Structure**
 
 ```text
-docker-web-app/
+dockerized-static-website/
+│
+├── .github/
+│   └── workflows/
+│       └── docker-ci.yml
+│
 ├── Dockerfile
 ├── index.html
 └── README.md
 ```
 
-## Architecture
+**File Description:**
 
-```text
-User Browser
-     |
-     | http://localhost:8080
-     |
-Docker Host (Port 8080)
-     |
-     | Port Mapping: 8080:80
-     |
-Nginx Docker Container (Port 80)
-     |
-     |
-Static HTML Website
-```
+- **index.html:** Contains the static website.
+- **Dockerfile:** Contains the instructions for building the Docker image.
+- **docker-ci.yml:** Defines the GitHub Actions workflow.
+- **README.md:** Contains project documentation.
 
-## Getting Started
+---
 
-### 1. Clone the repository
+**How to Run the Project Locally**
+
+**Prerequisites:**
+
+- Docker Desktop
+- Git
+- GitHub account
+
+**Step 1: Clone the Repository**
 
 ```bash
 git clone https://github.com/nishitabuilds/dockerized-static-website.git
+
 cd dockerized-static-website
 ```
 
-### 2. Build the Docker image
+**Step 2: Build the Docker Image**
 
 ```bash
 docker build -t dockerized-static-website .
 ```
 
-### 3. Run the container
+**Step 3: Run the Container**
 
 ```bash
 docker run -d -p 8080:80 --name static-website-container --restart unless-stopped dockerized-static-website
 ```
 
-### 4. Access the website
+**Step 4: Access the Website**
 
-Open the following URL in your browser:
+Open your browser and visit:
 
-```text
-http://localhost:8080
-```
+`http://localhost:8080`
 
-## Useful Docker Commands
+The website should now be accessible through the Docker container.
 
-Check running containers:
+---
 
-```bash
-docker ps
-```
+**GitHub Actions and Docker Hub Integration**
 
-View container logs:
+I configured GitHub Actions to automate the Docker image build and publishing process.
 
-```bash
-docker logs static-website-container
-```
+The workflow is triggered whenever code is pushed to the `main` branch.
 
-Monitor container resources:
+For Docker Hub authentication, I configured two GitHub repository secrets:
 
-```bash
-docker stats static-website-container
-```
+- **DOCKERHUB_USERNAME:** Stores my Docker Hub username.
+- **DOCKERHUB_TOKEN:** Stores my Docker Hub access token.
 
-Stop the container:
-
-```bash
-docker stop static-website-container
-```
-
-Start the container:
-
-```bash
-docker start static-website-container
-```
-
-## Key Concepts Practiced
-
-- Docker image creation
-- Docker container lifecycle management
-- Port mapping
-- Nginx web server
-- Container logs and monitoring
-- Docker restart policies
-- Git version control
-- GitHub repository management
-
-## Author
-
-**Nishita**
-
-GitHub: https://github.com/nishitabuilds
+I used GitHub Actions secrets to manage credentials
