@@ -1,78 +1,108 @@
-# Dockerized Static Website
+# Dockerized Static Website 🐳
 
-**A Beginner-Level DevOps Project**
-
-A simple static website built using HTML, containerized with Docker, and served through Nginx. The project also includes an automated Docker image build and publishing workflow using GitHub Actions.
+A beginner-level DevOps project demonstrating Docker containerization, Nginx web serving, Git version control, and automated CI/CD using GitHub Actions.
 
 ---
 
-**About the Project**
+## 🚀 Project Overview
 
 This is my first hands-on project in the DevOps domain.
 
-When I started learning DevOps, I wanted to understand how different tools work together in a practical environment. Instead of directly working on a complex application, I started with a simple static website and focused on learning the basics of Docker, Git, GitHub, and CI/CD.
+When I started learning DevOps, I wanted to understand how different tools work together in a practical environment rather than just learning their theoretical concepts.
 
-I containerized the website using Docker, configured Nginx to serve the application, and created a GitHub Actions workflow to automatically build and publish the Docker image to Docker Hub.
+I started with a simple HTML website, containerized it using Docker, and used Nginx to serve the application. I also configured GitHub Actions to automatically build the Docker image and publish it to Docker Hub whenever changes are pushed to the main branch.
 
-Through this project, I got my first practical experience with the basic application delivery workflow used in DevOps.
+This project helped me understand the basics of application containerization and automated image delivery.
 
----
+## 🎯 Why I Created This Project
 
-**Why I Created This Project**
+As a beginner, I wanted to build something practical that would help me understand the fundamentals of DevOps.
 
-As a beginner, my main goal was to understand the practical use of DevOps tools rather than only learning their definitions.
-
-I created this project to:
+My objectives were:
 
 - Understand Docker and containerization.
 - Learn how to write and use a Dockerfile.
-- Build and run Docker images and containers.
+- Build and manage Docker images and containers.
 - Understand how Nginx serves a static website.
 - Practice Git and GitHub for version control.
 - Learn how GitHub Actions works.
 - Create a basic CI/CD pipeline.
 - Automate Docker image publishing to Docker Hub.
 
----
+## 🛠️ Tech Stack
 
-**Tools and Technologies Used**
+- **Frontend:** HTML5
+- **Containerization:** Docker
+- **Web Server:** Nginx
+- **Base Image:** Nginx Alpine
+- **Version Control:** Git
+- **Code Hosting:** GitHub
+- **CI/CD:** GitHub Actions
+- **Container Registry:** Docker Hub
+- **Build Tool:** Docker Buildx
 
-| Tool | Purpose |
-|---|---|
-| HTML5 | Created the static website. |
-| Docker | Containerized the application. |
-| Dockerfile | Defined instructions to build the Docker image. |
-| Nginx | Served the website inside the container. |
-| Alpine Linux | Used as the lightweight Nginx base image. |
-| Git | Managed source code and version control. |
-| GitHub | Hosted the project repository. |
-| GitHub Actions | Automated Docker image building and publishing. |
-| Docker Hub | Stored the published Docker image. |
-| Docker Buildx | Used in the automated image build process. |
+## ⚙️ CI/CD Pipeline
 
----
+The GitHub Actions workflow automates the Docker image build and publishing process.
 
-**How the Project Works**
+The workflow performs the following steps:
 
-The website runs inside a Docker container using Nginx.
+1. Checks out the source code from GitHub.
+2. Logs in to Docker Hub using GitHub repository secrets.
+3. Builds the Docker image.
+4. Pushes the image to Docker Hub.
+5. Publishes the image with `latest` and Git commit SHA tags.
 
-When a user accesses `http://localhost:8080`, Docker forwards the request to port 80 inside the Nginx container, where the static website is served.
+**Workflow:**
 
-I also configured GitHub Actions so that whenever I push code to the `main` branch, the workflow automatically builds the Docker image and pushes it to Docker Hub.
+```text
+Developer
+    |
+    v
+Git Push to Main Branch
+    |
+    v
+GitHub Repository
+    |
+    v
+GitHub Actions
+    |
+    v
+Docker Hub Authentication
+    |
+    v
+Build Docker Image
+    |
+    v
+Push Image to Docker Hub
+    |
+    v
+Image Published Successfully
+```
 
-**CI/CD Process:**
+## 🐳 Docker Architecture
 
-1. Code is pushed to the GitHub repository.
-2. GitHub Actions automatically triggers the workflow.
-3. The repository code is checked out.
-4. GitHub Actions logs in to Docker Hub using repository secrets.
-5. The Docker image is built.
-6. The image is pushed to Docker Hub.
-7. The image is published with `latest` and Git commit SHA tags.
+The static website runs inside an isolated Docker container using Nginx.
 
----
+```text
+User Browser
+     |
+     v
+localhost:8080
+     |
+     v
+Docker Host
+     |
+     | Port Mapping: 8080:80
+     |
+     v
+Nginx Docker Container
+     |
+     v
+Static HTML Website
+```
 
-**Project Structure**
+## 📁 Project Structure
 
 ```text
 dockerized-static-website/
@@ -86,24 +116,22 @@ dockerized-static-website/
 └── README.md
 ```
 
-**File Description:**
+**Important Files:**
 
+- **Dockerfile:** Contains instructions to build the Docker image.
 - **index.html:** Contains the static website.
-- **Dockerfile:** Contains the instructions for building the Docker image.
-- **docker-ci.yml:** Defines the GitHub Actions workflow.
-- **README.md:** Contains project documentation.
+- **docker-ci.yml:** Defines the GitHub Actions CI/CD workflow.
+- **README.md:** Project documentation.
 
----
+## 🚀 Getting Started
 
-**How to Run the Project Locally**
-
-**Prerequisites:**
+**Prerequisites**
 
 - Docker Desktop
 - Git
 - GitHub account
 
-**Step 1: Clone the Repository**
+**1. Clone the Repository**
 
 ```bash
 git clone https://github.com/nishitabuilds/dockerized-static-website.git
@@ -111,37 +139,35 @@ git clone https://github.com/nishitabuilds/dockerized-static-website.git
 cd dockerized-static-website
 ```
 
-**Step 2: Build the Docker Image**
+**2. Build the Docker Image**
 
 ```bash
 docker build -t dockerized-static-website .
 ```
 
-**Step 3: Run the Container**
+**3. Run the Container**
 
 ```bash
 docker run -d -p 8080:80 --name static-website-container --restart unless-stopped dockerized-static-website
 ```
 
-**Step 4: Access the Website**
+**4. Access the Website**
 
-Open your browser and visit:
+Open your browser:
 
 `http://localhost:8080`
 
 The website should now be accessible through the Docker container.
 
----
+## 🔐 GitHub Actions Secrets
 
-**GitHub Actions and Docker Hub Integration**
+I configured the following repository secrets for Docker Hub authentication:
 
-I configured GitHub Actions to automate the Docker image build and publishing process.
+- **DOCKERHUB_USERNAME:** Docker Hub username.
+- **DOCKERHUB_TOKEN:** Docker Hub access token.
 
-The workflow is triggered whenever code is pushed to the `main` branch.
+These credentials are stored securely in GitHub Actions secrets instead of being hardcoded into the workflow.
 
-For Docker Hub authentication, I configured two GitHub repository secrets:
+## 📦 Docker Hub Image
 
-- **DOCKERHUB_USERNAME:** Stores my Docker Hub username.
-- **DOCKERHUB_TOKEN:** Stores my Docker Hub access token.
-
-I used GitHub Actions secrets to manage credentials
+The Docker image is automatically published to Docker Hub through
